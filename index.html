@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Treatment Plant - Interactive 3D Model</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Civil & Environmental Engineering PBL</p>
+          <h1>Water Treatment Plant</h1>
+          <p class="subtitle">
+            A movable 3D model and full process flow for explaining river intake,
+            jack well pumping, aeration, mixing, clarification, filtration,
+            disinfection, storage and distribution.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="overviewBtn" class="ghost-button" type="button">Flow Sheet</button>
+          <button id="focusBtn" class="primary-button" type="button">3D Plant View</button>
+        </div>
+      </section>
+
+      <section class="diagram-stage" id="overviewDiagram" aria-label="Complete water treatment plant flow diagram">
+        <div class="diagram-heading">
+          <div>
+            <p class="eyebrow">Complete flow diagram</p>
+            <h2>Raw water to treated water distribution</h2>
+          </div>
+          <p>Click the glowing first unit to zoom into its detailed 3D working model.</p>
+        </div>
+
+        <svg class="flow-sheet" viewBox="0 0 1440 620" role="img" aria-label="Water treatment plant process flow">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="svg-water-fill"></path>
+            </marker>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect x="20" y="36" width="1400" height="548" rx="20" class="sheet-bg"></rect>
+          <text x="720" y="86" text-anchor="middle" class="sheet-title">WATER TREATMENT PLANT</text>
+
+          <g id="initialUnit" class="flow-unit initial-unit" tabindex="0" role="button" aria-label="Open detailed 3D model of river intake and jack well">
+            <rect x="72" y="246" width="242" height="184" rx="16" class="unit-hot-bg"></rect>
+            <path d="M 86 352 C 118 335, 150 370, 182 352 S 246 335, 302 352" class="river-line"></path>
+            <path d="M 86 374 C 118 357, 150 392, 182 374 S 246 357, 302 374" class="river-line muted"></path>
+            <rect x="112" y="316" width="40" height="96" class="intake-box"></rect>
+            <circle cx="196" cy="360" r="30" class="well-ring"></circle>
+            <circle cx="196" cy="360" r="19" class="well-water"></circle>
+            <line x1="226" y1="360" x2="300" y2="360" class="pipe-line"></line>
+            <rect x="270" y="292" width="34" height="120" class="jack-box"></rect>
+            <rect x="256" y="270" width="62" height="28" class="pump-house"></rect>
+            <text x="193" y="456" text-anchor="middle" class="unit-label">River bed + Intake well + Jack well</text>
+            <text x="193" y="482" text-anchor="middle" class="unit-hint">CLICK FOR 3D WORKING</text>
+          </g>
+
+          <path d="M 314 360 H 402" class="flow-link"></path>
+
+          <g class="flow-unit">
+            <path d="M 444 314 H 520 V 408 H 444 Z" class="unit-shape"></path>
+            <path d="M 454 382 C 468 346, 498 346, 512 382" class="spray"></path>
+            <path d="M 462 370 C 474 344, 492 344, 504 370" class="spray"></path>
+            <text x="482" y="454" text-anchor="middle" class="unit-label">Aeration</text>
+          </g>
+
+          <path d="M 526 360 H 600" class="flow-link"></path>
+
+          <g class="flow-unit">
+            <rect x="622" y="300" width="82" height="120" class="unit-shape"></rect>
+            <line x1="663" y1="300" x2="663" y2="420" class="mixer-line"></line>
+            <path d="M 648 342 C 663 326, 678 326, 692 342" class="mixer-curve"></path>
+            <path d="M 637 376 C 663 398, 688 398, 704 376" class="mixer-curve"></path>
+            <text x="663" y="454" text-anchor="middle" class="unit-label">Flash mixer</text>
+          </g>
+
+          <path d="M 710 360 H 782" class="flow-link"></path>
+
+          <g class="flow-unit">
+            <rect x="804" y="282" width="196" height="146" class="unit-shape"></rect>
+            <path d="M 824 308 H 980" class="thin-line"></path>
+            <path d="M 836 308 V 422 M 868 308 V 422 M 900 308 V 422 M 932 308 V 422 M 964 308 V 422" class="thin-line"></path>
+            <path d="M 824 398 C 858 370, 906 422, 990 366" class="settle-line"></path>
+            <text x="902" y="454" text-anchor="middle" class="unit-label">Clariflocculator</text>
+          </g>
+
+          <path d="M 1008 360 H 1072" class="flow-link"></path>
+
+          <g class="flow-unit">
+            <rect x="1092" y="304" width="118" height="106" class="unit-shape"></rect>
+            <line x1="1110" y1="338" x2="1192" y2="338" class="thin-line"></line>
+            <line x1="1110" y1="360" x2="1192" y2="360" class="sand-line"></line>
+            <line x1="1110" y1="384" x2="1192" y2="384" class="thin-line"></line>
+            <text x="1151" y="454" text-anchor="middle" class="unit-label">Rapid sand filter</text>
+          </g>
+
+          <path d="M 1216 360 H 1262" class="flow-link"></path>
+
+          <g class="flow-unit">
+            <rect x="1278" y="320" width="86" height="74" class="unit-shape"></rect>
+            <path d="M 1294 338 H 1348 M 1294 358 H 1348 M 1294 378 H 1348" class="thin-line"></path>
+            <text x="1321" y="430" text-anchor="middle" class="unit-label small">Disinfection</text>
+            <path d="M 1336 318 C 1356 278, 1400 278, 1410 318 V 394 H 1336 Z" class="sump-shape"></path>
+            <line x1="1348" y1="354" x2="1398" y2="354" class="thin-line"></line>
+            <text x="1374" y="454" text-anchor="middle" class="unit-label small">Sump well</text>
+          </g>
+
+          <g class="distribution">
+            <rect x="760" y="506" width="74" height="44" class="tank-top"></rect>
+            <path d="M 772 550 L 742 592 M 822 550 L 852 592 M 772 550 H 822" class="tower-line"></path>
+            <path d="M 852 572 H 1010 M 1010 572 L 1068 546 M 1010 572 L 1068 598" class="distribution-line"></path>
+            <text x="797" y="486" text-anchor="middle" class="unit-label small">ESR</text>
+            <text x="1015" y="616" text-anchor="middle" class="unit-label small">Distribution to city</text>
+          </g>
+        </svg>
+      </section>
+
+      <section class="viewer-wrap detail-view is-open" id="detailView" aria-label="Movable 3D water treatment plant model">
+        <aside class="info-panel">
+          <div>
+            <p class="eyebrow">Movable 3D model</p>
+            <h2 id="unitTitle">Complete 3D Plant View</h2>
+            <p id="unitCopy">
+              Rotate the model to see the full path from river intake to filtration,
+              chlorination, storage and distribution.
+            </p>
+          </div>
+
+          <div class="stats-grid">
+            <div><span>River width</span><strong>75 m</strong></div>
+            <div><span>Intake pipe</span><strong>0.8 m RCC</strong></div>
+            <div><span>Jack well dia.</span><strong>7.95 m</strong></div>
+            <div><span>Rising main</span><strong>1.2 m</strong></div>
+          </div>
+
+          <div class="controls">
+            <button id="backToFlowBtn" type="button" title="Return to full flow sheet">Flow sheet</button>
+            <button id="fullPlantBtn" type="button" title="Show complete movable 3D plant">Full plant</button>
+            <button id="resetCameraBtn" type="button" title="Zoom to intake and jack well">Intake zoom</button>
+            <button id="filterBtn" type="button" title="Zoom to filtration process">Filtration</button>
+            <button id="playPauseBtn" type="button" title="Pause or play water movement">Pause flow</button>
+            <button id="cutawayBtn" type="button" title="Show inside of wells and pipe">Cutaway view</button>
+          </div>
+
+          <ol class="explain-steps">
+            <li><strong>Intake:</strong> river water enters through screens and flows by gravity.</li>
+            <li><strong>Jack well:</strong> water collects and is lifted by turbine pump.</li>
+            <li><strong>Aeration:</strong> water is sprayed to add oxygen and remove gases.</li>
+            <li><strong>Clarification:</strong> mixing and flocculation settle suspended particles.</li>
+            <li><strong>Filtration:</strong> sand and gravel layers remove fine matter.</li>
+            <li><strong>Storage:</strong> disinfected water moves to sump, ESR and distribution.</li>
+          </ol>
+        </aside>
+
+        <div class="scene-panel">
+          <canvas id="plantCanvas" aria-label="3D water treatment plant model"></canvas>
+          <div class="hint-bar">
+            Drag to rotate from all sides. Scroll to zoom. Click the glowing first unit for detailed working.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

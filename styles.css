@@ -1,0 +1,417 @@
+:root {
+  color-scheme: dark;
+  --bg: #071319;
+  --panel: #0d222a;
+  --panel-2: #102c35;
+  --ink: #edf8f8;
+  --muted: #aac4c7;
+  --line: rgba(182, 232, 232, 0.18);
+  --water: #23b7d7;
+  --water-2: #6ee3ff;
+  --accent: #f0bd53;
+  --earth: #9d6f42;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(35, 183, 215, 0.2), transparent 30%),
+    linear-gradient(140deg, #061115 0%, #0a1c22 48%, #122115 100%);
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  align-items: end;
+  padding: 18px 0 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--water-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  max-width: 860px;
+}
+
+h2 {
+  font-size: 1.55rem;
+}
+
+.subtitle {
+  max-width: 780px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.hero-actions,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary-button,
+.ghost-button,
+.controls button {
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #172015;
+}
+
+.ghost-button,
+.controls button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+}
+
+.diagram-stage {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(7, 19, 25, 0.74);
+  overflow-x: auto;
+}
+
+.diagram-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.diagram-heading p:last-child {
+  max-width: 330px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.flow-sheet {
+  display: block;
+  min-width: 1120px;
+  width: 100%;
+  height: auto;
+}
+
+.sheet-bg {
+  fill: rgba(237, 248, 248, 0.96);
+  stroke: rgba(6, 17, 21, 0.45);
+  stroke-width: 2;
+}
+
+.sheet-title {
+  fill: #1f3035;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.flow-unit {
+  color: #1f3035;
+}
+
+.initial-unit {
+  cursor: pointer;
+  outline: none;
+}
+
+.initial-unit:focus .unit-hot-bg,
+.initial-unit:hover .unit-hot-bg {
+  stroke-width: 5;
+}
+
+.unit-hot-bg {
+  fill: rgba(35, 183, 215, 0.12);
+  stroke: #23b7d7;
+  stroke-width: 3;
+  filter: url("#glow");
+}
+
+.unit-shape,
+.intake-box,
+.jack-box,
+.pump-house,
+.sump-shape,
+.tank-top {
+  fill: #f7fbf7;
+  stroke: #23363a;
+  stroke-width: 3;
+}
+
+.well-ring {
+  fill: none;
+  stroke: #23363a;
+  stroke-width: 9;
+}
+
+.well-water,
+.svg-water-fill {
+  fill: var(--water);
+}
+
+.river-line,
+.pipe-line,
+.flow-link {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.river-line.muted {
+  opacity: 0.55;
+}
+
+.pipe-line {
+  stroke: #53656b;
+}
+
+.flow-link {
+  marker-end: url("#arrowHead");
+}
+
+.spray,
+.mixer-curve,
+.mixer-line,
+.thin-line,
+.settle-line,
+.sand-line,
+.tower-line,
+.distribution-line {
+  fill: none;
+  stroke: #23363a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.spray,
+.mixer-curve,
+.settle-line {
+  stroke: var(--water);
+}
+
+.sand-line {
+  stroke: #9d6f42;
+  stroke-width: 5;
+}
+
+.unit-label {
+  fill: #1f3035;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.unit-label.small {
+  font-size: 18px;
+}
+
+.unit-hint {
+  fill: #0a758b;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.distribution-line {
+  stroke: var(--water);
+  marker-end: url("#arrowHead");
+}
+
+.viewer-wrap {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  min-height: 640px;
+}
+
+.detail-view {
+  display: none;
+}
+
+.detail-view.is-open {
+  display: grid;
+}
+
+.info-panel,
+.scene-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 22, 28, 0.84);
+}
+
+.info-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+#unitCopy {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stats-grid div {
+  min-height: 78px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+
+.stats-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.stats-grid strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+.controls button.active {
+  background: rgba(35, 183, 215, 0.22);
+  border-color: rgba(110, 227, 255, 0.55);
+}
+
+.explain-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.explain-steps li + li {
+  margin-top: 10px;
+}
+
+.explain-steps strong {
+  color: var(--ink);
+}
+
+.scene-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 640px;
+}
+
+#plantCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 640px;
+  background: #061115;
+}
+
+.hint-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(6, 17, 21, 0.72);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .hero,
+  .viewer-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    display: grid;
+    align-items: start;
+  }
+
+  .diagram-heading {
+    display: grid;
+    align-items: start;
+  }
+
+  .flow-sheet {
+    min-width: 980px;
+  }
+
+  .scene-panel,
+  #plantCanvas {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions button {
+    flex: 1 1 180px;
+  }
+}
